@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>JARVIS AI</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="apple-touch-icon" href="https://img.icons8.com/ios-filled/512/00d2ff/artificial-intelligence.png">
+  <!-- Google API Scripts -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://apis.google.com/js/api.js" async defer></script>
+</head>
+<body>
+  <div class="background-overlay"></div>
+  <div class="scanline"></div>
+
+  <header>
+    <div class="system-status">SYSTEM ONLINE</div>
+    <h1>JARVIS CORE</h1>
+  </header>
+
+  <main class="dashboard">
+    <!-- Dashboard Sections -->
+    <section class="card clock-weather fade-in">
+      <div id="clock">00:00:00</div>
+      <div class="weather-info">
+        <div id="temp">24°C</div>
+        <div id="desc">Clear Sky</div>
+      </div>
+    </section>
+
+    <section class="card ai-briefing fade-in">
+      <h2>AI Briefing</h2>
+      <div id="ai-content" class="typing-effect">Ready for instructions, Sir.</div>
+    </section>
+
+    <section class="card fade-in">
+      <h2>Google Calendar</h2>
+      <div id="event-list" class="scroll-area">
+        <div class="item">Sync required...</div>
+      </div>
+      <button id="auth-google-btn" class="btn-small">Sync Calendar</button>
+    </section>
+
+    <section class="card fade-in">
+      <h2>Priority Tasks</h2>
+      <div id="task-list" class="scroll-area">
+        <div class="item">No active tasks.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="controls">
+    <button id="settings-btn" class="btn-circle">⚙️</button>
+    <button id="mic-btn" class="btn-circle">🎤</button>
+  </footer>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="settings-modal">
+    <div class="modal-content">
+      <h2>System Configuration</h2>
+      <div class="input-group">
+        <label>Cloudflare Worker Proxy URL</label>
+        <input type="text" id="proxy-url-input" placeholder="https://jarvis-proxy.yourname.workers.dev">
+      </div>
+      <div class="input-group">
+        <label>Google Client ID</label>
+        <input type="text" id="google-client-id-input" placeholder="xxx.apps.googleusercontent.com">
+      </div>
+      <p class="note">Data is stored locally on this device.</p>
+      <button id="save-settings" class="btn-primary">INITIATE SYSTEM</button>
+      <button onclick="document.getElementById('settings-modal').style.display='none'" class="btn-secondary">CANCEL</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

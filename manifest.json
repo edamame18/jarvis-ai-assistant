@@ -1,0 +1,22 @@
+{
+  "name": "JARVIS AI Assistant",
+  "short_name": "JARVIS",
+  "description": "iPhone 16 Optimized JARVIS-style AI Assistant",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#00d2ff",
+  "icons": [
+    {
+      "src": "https://img.icons8.com/ios-filled/192/00d2ff/artificial-intelligence.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://img.icons8.com/ios-filled/512/00d2ff/artificial-intelligence.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "orientation": "portrait"
+}
