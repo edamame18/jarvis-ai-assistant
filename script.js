@@ -134,11 +134,11 @@ async function runFullBriefing() {
     };
 
     const prompt = `
-        You are JARVIS. Generate a daily briefing.
-        Current Context: ${JSON.stringify(context)}
-        Format: Start with "おはようございます。" (if morning). 
-        Mention specific schedule, tasks, and give 1 priority recommendation.
-        Keep it professional and concise.
+        あなたはJARVISです。マスターへの日次ブリーフィングを生成してください。
+        現在のコンテキスト: ${JSON.stringify(context)}
+        形式: 「おはようございます、マスター」等の挨拶から始めてください。
+        具体的なスケジュール、タスクに触れ、最後に今日最も優先すべき行動を1つ提案してください。
+        口調は常に丁寧でプロフェッショナル、かつ簡潔に。
     `;
 
     const briefing = await callOpenAI(prompt);
@@ -159,7 +159,7 @@ async function callOpenAI(prompt) {
             body: JSON.stringify({
                 model: CONFIG.OPENAI_MODEL,
                 messages: [
-                    { role: "system", content: "You are JARVIS. Use Japanese." }, 
+                    { role: "system", content: "あなたは高度なAIアシスタントのJARVISです。常に日本語で、映画のJARVISのように知的で献身的な態度でマスターをサポートしてください。" }, 
                     { role: "user", content: prompt }
                 ]
             })

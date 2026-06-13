@@ -8,9 +8,8 @@
   <title>JARVIS AI</title>
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
   <link rel="apple-touch-icon" href="https://img.icons8.com/ios-filled/512/00d2ff/artificial-intelligence.png">
-  <!-- Google API Scripts -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="https://apis.google.com/js/api.js" async defer></script>
 </head>
@@ -24,32 +23,31 @@
   </header>
 
   <main class="dashboard">
-    <!-- Dashboard Sections -->
     <section class="card clock-weather fade-in">
       <div id="clock">00:00:00</div>
       <div class="weather-info">
         <div id="temp">24°C</div>
-        <div id="desc">Clear Sky</div>
+        <div id="desc">快晴</div>
       </div>
     </section>
 
     <section class="card ai-briefing fade-in">
-      <h2>AI Briefing</h2>
-      <div id="ai-content" class="typing-effect">Ready for instructions, Sir.</div>
+      <h2>AIブリーフィング</h2>
+      <div id="ai-content" class="typing-effect">指示を待機しています、マスター。</div>
     </section>
 
     <section class="card fade-in">
-      <h2>Google Calendar</h2>
+      <h2>Googleカレンダー</h2>
       <div id="event-list" class="scroll-area">
-        <div class="item">Sync required...</div>
+        <div class="item">同期が必要です...</div>
       </div>
-      <button id="auth-google-btn" class="btn-small">Sync Calendar</button>
+      <button id="auth-google-btn" class="btn-small">カレンダーを同期</button>
     </section>
 
     <section class="card fade-in">
-      <h2>Priority Tasks</h2>
+      <h2>優先タスク</h2>
       <div id="task-list" class="scroll-area">
-        <div class="item">No active tasks.</div>
+        <div class="item">現在タスクはありません。</div>
       </div>
     </section>
   </main>
@@ -59,21 +57,20 @@
     <button id="mic-btn" class="btn-circle">🎤</button>
   </footer>
 
-  <!-- Settings Modal -->
   <div id="settings-modal" class="settings-modal">
     <div class="modal-content">
-      <h2>System Configuration</h2>
+      <h2>システム設定</h2>
       <div class="input-group">
-        <label>Cloudflare Worker Proxy URL</label>
+        <label>Cloudflare Worker プロキシ URL</label>
         <input type="text" id="proxy-url-input" placeholder="https://jarvis-proxy.yourname.workers.dev">
       </div>
       <div class="input-group">
-        <label>Google Client ID</label>
+        <label>Google クライアント ID</label>
         <input type="text" id="google-client-id-input" placeholder="xxx.apps.googleusercontent.com">
       </div>
-      <p class="note">Data is stored locally on this device.</p>
-      <button id="save-settings" class="btn-primary">INITIATE SYSTEM</button>
-      <button onclick="document.getElementById('settings-modal').style.display='none'" class="btn-secondary">CANCEL</button>
+      <p class="note">データはブラウザにのみ保存されます。</p>
+      <button id="save-settings" class="btn-primary">システム起動</button>
+      <button onclick="document.getElementById('settings-modal').style.display='none'" class="btn-secondary">キャンセル</button>
     </div>
   </div>
 
